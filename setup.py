@@ -49,6 +49,8 @@ extras_require = {
         "python-multipart",
         "uvicorn",
         "watchdog",
+        "runpod",
+        "requests",
     ],
 }
 

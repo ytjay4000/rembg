@@ -1,16 +1,14 @@
+# Use the official Python image.
 FROM python:3.10-slim
 
-WORKDIR /rembg
+# Set the working directory.
+WORKDIR /app
 
-RUN pip install --upgrade pip
-
-RUN apt-get update && apt-get install -y curl && apt-get clean && rm -rf /var/lib/apt/lists/*
-
+# Copy the application files.
 COPY . .
 
-RUN python -m pip install ".[cpu,cli]"
-RUN rembg d u2net
+# Install the rembg package and all its dependencies.
+RUN pip install ".[cpu,cli]"
 
-EXPOSE 7000
-ENTRYPOINT ["rembg"]
-CMD ["--help"]
+# Set the command to run the RunPod handler.
+CMD ["python", "runpod_handler.py"]
